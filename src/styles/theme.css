@@ -1,0 +1,45 @@
+:root {
+  --pine: #123c3a;
+  --pine-hover: #0d2e2c;
+  --pine-active: #092220;
+  --pine-tint: #e8f0ee;
+  --pine-tint-border: #b6cbc6;
+
+  --bg-page: #f4f7f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f0;
+
+  --text-primary: #17231f;
+  --text-secondary: #566561;
+  --text-on-pine: #ffffff;
+
+  --border-card: #d5dedb;
+  --border-input: #7c928c;
+  --connector-line: #8faba4;
+
+  --gap-bg: #ffe27a;
+  --gap-border: #d9b62e;
+  --gap-text: #17231f;
+
+  --ok-bg: #e7f4ed;
+  --ok-border: #6ba888;
+  --ok-text: #174b32;
+
+  --warn-bg: #fff6db;
+  --warn-border: #c9a23b;
+  --warn-text: #5f4506;
+
+  --err-bg: #fdecec;
+  --err-border: #c96a6a;
+  --err-text: #7a1f1f;
+
+  --preview-bg: #e8f0ee;
+  --preview-border: #7c928c;
+  --preview-text: #123c3a;
+
+  --font-serif: 'Source Serif 4', 'Hind Siliguri', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 10px;
+}

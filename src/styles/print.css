@@ -1,0 +1,188 @@
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root,
+  .app-shell,
+  .app-main {
+    background: #ffffff !important;
+    color: #17231f !important;
+    min-height: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-family: 'IBM Plex Sans', 'Hind Siliguri', system-ui, sans-serif !important;
+  }
+
+  .app-header,
+  .app-footer,
+  .nav-tabs,
+  .no-print,
+  .alert,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-header {
+    display: flex !important;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #123c3a;
+  }
+
+  .print-brand {
+    margin: 0;
+    font-family: 'Source Serif 4', 'Hind Siliguri', Georgia, serif !important;
+    font-size: 16pt;
+    color: #123c3a !important;
+  }
+
+  .print-dept {
+    margin: 1px 0 0;
+    font-size: 8.5pt;
+    color: #566561 !important;
+  }
+
+  .print-meta {
+    text-align: right;
+    font-size: 8pt;
+    color: #566561 !important;
+  }
+
+  .print-meta strong {
+    display: block;
+    font-family: 'Source Serif 4', 'Hind Siliguri', Georgia, serif !important;
+    font-size: 10pt;
+    color: #123c3a !important;
+  }
+
+  .summary-table-wrap {
+    border: 1px solid #d5dedb !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .summary-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed;
+    font-size: 7.4pt !important;
+    line-height: 1.35 !important;
+    color: #17231f !important;
+  }
+
+  .summary-table thead {
+    display: table-header-group;
+  }
+
+  .summary-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .summary-table th {
+    background: #123c3a !important;
+    color: #ffffff !important;
+    font-family: 'Source Serif 4', 'Hind Siliguri', Georgia, serif !important;
+    border: 0.75px solid #092220 !important;
+    padding: 5px 6px !important;
+    font-size: 7.6pt !important;
+    font-weight: 700 !important;
+    text-align: left;
+  }
+
+  .summary-table th.col-gap {
+    background: #ffe27a !important;
+    color: #17231f !important;
+    border-color: #d9b62e !important;
+  }
+
+  .summary-table td {
+    border: 0.6px solid #d5dedb !important;
+    padding: 4.5px 6px !important;
+    vertical-align: top;
+    color: #17231f !important;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    background: #ffffff !important;
+  }
+
+  .summary-table td.col-gap {
+    background: #ffe27a !important;
+    border-color: #d9b62e !important;
+    color: #17231f !important;
+  }
+
+  .print-title-text {
+    font-weight: 700;
+    color: #17231f !important;
+  }
+
+  .summary-authors {
+    display: block;
+    margin-top: 2px;
+    font-size: 6.7pt !important;
+    color: #566561 !important;
+  }
+
+  .decision-badge {
+    border-color: #7c928c !important;
+    background: #edf2f0 !important;
+    color: #17231f !important;
+    font-size: 6.8pt !important;
+    padding: 1px 5px !important;
+  }
+
+  .decision-badge--yes {
+    background: #e7f4ed !important;
+    border-color: #6ba888 !important;
+    color: #174b32 !important;
+  }
+
+  .decision-badge--maybe {
+    background: #fff6db !important;
+    border-color: #c9a23b !important;
+    color: #5f4506 !important;
+  }
+
+  .decision-badge--no {
+    background: #fdecec !important;
+    border-color: #c96a6a !important;
+    color: #7a1f1f !important;
+  }
+
+  .col-title {
+    width: 17%;
+  }
+
+  .col-year {
+    width: 5.5%;
+  }
+
+  .col-decision {
+    width: 8%;
+  }
+}
