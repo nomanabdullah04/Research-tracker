@@ -444,9 +444,119 @@ code {
 
 .signin-mindmap-svg {
   width: 100%;
-  max-width: 460px;
+  max-width: 500px;
   height: auto;
   display: block;
+}
+
+.signin-tree-wrap {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.signin-tree-credit {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.tree-node {
+  opacity: 1;
+}
+
+.tree-box-step1 {
+  animation: lrt-focus-gap 8s ease-in-out infinite;
+}
+
+.tree-box-step2 {
+  animation: lrt-focus-box 8s ease-in-out 2s infinite;
+}
+
+.tree-box-step3 {
+  animation: lrt-focus-box 8s ease-in-out 4s infinite;
+}
+
+.tree-box-step4 {
+  animation: lrt-focus-box 8s ease-in-out 6s infinite;
+}
+
+.tree-pulse {
+  animation: lrt-pulse 2.6s ease-in-out infinite;
+}
+
+.tree-pulse--main {
+  animation-delay: 0s;
+}
+
+.tree-pulse--left {
+  animation-delay: 0.6s;
+}
+
+.tree-pulse--mid {
+  animation-delay: 1s;
+}
+
+.tree-pulse--right {
+  animation-delay: 1.4s;
+}
+
+@keyframes lrt-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(-6px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes lrt-focus-gap {
+  0%,
+  26%,
+  100% {
+    stroke: #d9b62e;
+    stroke-width: 1.5;
+  }
+  10%,
+  18% {
+    stroke: #123c3a;
+    stroke-width: 2.3;
+  }
+}
+
+@keyframes lrt-focus-box {
+  0%,
+  26%,
+  100% {
+    stroke: #d5dedb;
+    stroke-width: 1.5;
+  }
+  10%,
+  18% {
+    stroke: #123c3a;
+    stroke-width: 2.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-node,
+  .tree-pulse,
+  .tree-box-step1,
+  .tree-box-step2,
+  .tree-box-step3,
+  .tree-box-step4 {
+    animation: none !important;
+  }
+
+  .tree-pulse {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 900px) {

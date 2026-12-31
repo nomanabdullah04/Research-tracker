@@ -147,7 +147,7 @@ export async function signInWithGoogle(options?: { prompt?: string }): Promise<A
         },
       });
 
-      tokenClient.requestAccessToken({ prompt: options?.prompt ?? '' });
+      tokenClient.requestAccessToken({ prompt: options?.prompt ?? 'select_account' });
     },
   );
 
