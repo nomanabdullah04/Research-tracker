@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Literature Review Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        background: #f4f7f6;
+        color: #17231f;
+        line-height: 1.6;
+      }
+      header {
+        background: #123c3a;
+        color: #ffffff;
+        padding: 1.25rem 1.5rem;
+      }
+      header h1 {
+        margin: 0;
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: 1.5rem;
+      }
+      header p {
+        margin: 0.2rem 0 0;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      main {
+        max-width: 780px;
+        margin: 2rem auto;
+        padding: 1.75rem 2rem;
+        background: #ffffff;
+        border: 1px solid #d5dedb;
+        border-radius: 10px;
+      }
+      h2 {
+        font-family: 'Source Serif 4', Georgia, serif;
+        color: #123c3a;
+        margin-top: 1.5rem;
+        font-size: 1.2rem;
+      }
+      h2:first-child {
+        margin-top: 0;
+      }
+      a {
+        color: #123c3a;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Privacy Policy</h1>
+      <p>Literature Review Tracker</p>
+    </header>
+    <main>
+      <h2>Overview</h2>
+      <p>
+        Literature Review Tracker is a client-side web application that runs entirely in your
+        browser. There is no backend server, no separate account registration, and no central
+        database storing your research notes or files.
+      </p>
+
+      <h2>Google Account &amp; Data Access</h2>
+      <p>
+        When you sign in with Google, this app requests only the
+        <code>https://www.googleapis.com/auth/drive.file</code> scope. That means it can only create
+        and access the <strong>Literature Review</strong> folder, the <strong>Papers</strong>
+        Google Sheet, and PDF files created or uploaded through this app inside your own Google
+        Drive.
+      </p>
+      <p>
+        The app cannot see, read, modify, or delete any other files in your Google Drive.
+      </p>
+
+      <h2>Where Your Data Is Stored</h2>
+      <ul>
+        <li>
+          <strong>Research notes &amp; PDFs:</strong> stored exclusively in your personal Google
+          Drive and Google Sheets account.
+        </li>
+        <li>
+          <strong>Unsaved drafts:</strong> stored temporarily in your browser's
+          <code>localStorage</code> to prevent losing typed text if your Google session expires.
+        </li>
+        <li>
+          <strong>OAuth access token:</strong> kept only in your browser's
+          <code>sessionStorage</code> while your tab is open and cleared when you sign out.
+        </li>
+      </ul>
+
+      <h2>Data Sharing</h2>
+      <p>
+        Your personal information, research notes, and uploaded PDFs are never sold, shared, or
+        transmitted to any third-party server or analytics service.
+      </p>
+
+      <h2>Revoking Access</h2>
+      <p>
+        You can sign out at any time using the Sign out button inside the app, or revoke access
+        directly from your
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer"
+          >Google Account Permissions</a
+        >
+        page.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Maintained by Abdullah Al Noman, Computer Science and Engineering, Comilla University.
+      </p>
+      <p>
+        <a href="./">Back to Literature Review Tracker</a>
+      </p>
+    </main>
+  </body>
+</html>
