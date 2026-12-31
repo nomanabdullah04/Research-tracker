@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 
@@ -53,5 +53,35 @@ describe('Step 1 Sign-In & Sample Preview', () => {
     expect(
       screen.queryByRole('button', { name: /View sample papers/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it('shows Privacy policy modal on Sign in click and continues only after Confirm', async () => {
+    vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'test-client-id.apps.googleusercontent.com');
+    const requestAccessToken = vi.fn();
+    window.google = {
+      accounts: {
+        oauth2: {
+          initTokenClient: vi.fn(() => ({ requestAccessToken })),
+          revoke: vi.fn(),
+        },
+      },
+    };
+
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Sign in with Google/i }));
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Privacy policy' })).toBeInTheDocument();
+    expect(requestAccessToken).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Cancel$/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(requestAccessToken).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /Sign in with Google/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & sign in/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await waitFor(() => expect(requestAccessToken).toHaveBeenCalledTimes(1));
+    delete window.google;
   });
 });

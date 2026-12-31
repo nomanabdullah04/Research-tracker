@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { hasGoogleClientId, isDemoEnabled } from '../auth/googleAuth';
+import { PrivacyConfirmModal } from '../components/PrivacyConfirmModal';
 
 interface SignInScreenProps {
   isSigningIn: boolean;
@@ -99,8 +101,14 @@ export function SignInScreen({
   onGoogleSignIn,
   onEnterPreview,
 }: SignInScreenProps) {
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const clientIdReady = hasGoogleClientId();
   const showPreview = isDemoEnabled();
+
+  const handleConfirmSignIn = () => {
+    setShowPrivacyModal(false);
+    onGoogleSignIn();
+  };
 
   return (
     <section className="signin-hero" aria-labelledby="signin-headline">
@@ -144,7 +152,7 @@ export function SignInScreen({
           <button
             type="button"
             className="btn btn-primary signin-btn-google"
-            onClick={onGoogleSignIn}
+            onClick={() => setShowPrivacyModal(true)}
             disabled={isSigningIn || !clientIdReady}
           >
             <span className="btn-google-icon-wrap">
@@ -168,6 +176,13 @@ export function SignInScreen({
       <div className="signin-visual" aria-hidden="true">
         <MindMapIllustration />
       </div>
+
+      {showPrivacyModal && (
+        <PrivacyConfirmModal
+          onConfirm={handleConfirmSignIn}
+          onCancel={() => setShowPrivacyModal(false)}
+        />
+      )}
     </section>
   );
 }
